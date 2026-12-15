@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'self'; form-action 'self'">
 <meta property="og:title" content="KALYAN™ Car Price Predictor">
-<meta property="og:description" content="Accurate used car value in India — secured, smooth & optimised. By KALYAN™.">
+<meta property="og:description" content="Estimated used car value in India — secured, smooth & optimised. By KALYAN™.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="data:,">
@@ -87,7 +87,7 @@ button,[role="button"],select,input:not([type=checkbox],[type=radio]){min-height
 .range-row{display:flex;align-items:center;gap:12px}
 .range-row input[type=range]{flex:1;accent-color:var(--red);min-height:36px}
 .range-val{font-family:"JetBrains Mono",monospace;font-weight:700;background:var(--card2);border:1px solid var(--line);padding:8px 10px;border-radius:9px;min-width:92px;text-align:center;font-size:13px}
-.segmented{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.segmented{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .segmented button,.fuel-grid button{border:1.5px solid var(--line);background:var(--bg2);border-radius:10px;padding:9px 6px;font-size:13px;font-weight:700;cursor:pointer}
 .segmented button.active,.fuel-grid button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media(prefers-color-scheme:dark){.segmented button.active,.fuel-grid button.active{background:#fff;color:#111;border-color:#fff}}
@@ -144,7 +144,7 @@ details{border-top:1px solid var(--line);padding:14px 0}
 details summary{font-weight:800;cursor:pointer;min-height:36px;display:flex;align-items:center}
 details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
 .footer{max-width:1180px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:11px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{max-width:min(92vw,560px);text-align:center;position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:11px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .svg-wrap{margin:14px 0 4px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
 .svg-wrap p{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -158,7 +158,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
 }
 @media(max-width:520px){
   .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.stat{padding:11px}.stat b{font-size:17px}
-  .segmented{grid-template-columns:repeat(3,1fr)} .fuel-grid{grid-template-columns:repeat(2,1fr)}
+  .segmented{grid-template-columns:repeat(4,1fr)} .fuel-grid{grid-template-columns:repeat(2,1fr)}
   .metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}
   .topbar{padding-left:16px;padding-right:16px}.hero,.presets,.layout,.below,.faq,.footer{padding-left:16px;padding-right:16px}
 }
@@ -186,7 +186,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
 <div class="trustbar" aria-label="Security, performance and accuracy">
   <div class="trust"><b>🔒 Secured</b><span>Nothing leaves your device. No account, no uploads, CSP-protected page, inputs sanitised.</span></div>
   <div class="trust"><b>⚡ Smooth &amp; Optimised</b><span>Single lightweight page, no framework, no server wait — updates live as you type.</span></div>
-  <div class="trust"><b>🎯 More Accurate</b><span>Calibrated for age, km, owners, condition, fuel &amp; brand demand — always shown as a range, not a fake exact price.</span></div>
+  <div class="trust"><b>🎯 Honest Range</b><span>Calibrated for age, km, owners, condition, fuel &amp; brand demand — always shown as a range, not a fake exact price.</span></div>
   <div class="trust"><b>KALYAN™ Original</b><span>An original KALYAN™ work. Name &amp; design belong to Kalyan — please credit KALYAN™ when sharing.</span></div>
 </div>
 
@@ -251,7 +251,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
           <input id="year" type="range" min="2010" max="2026" value="2021" step="1">
           <div class="range-val" id="yearVal">2021 • 5 yrs old</div>
         </div>
-        <input id="yearNum" type="number" min="2010" max="2026" value="2021" style="margin-top:8px">
+        <input id="yearNum" type="number" inputmode="numeric" min="2010" max="2026" value="2021" style="margin-top:8px">
       </div>
     </div>
 
@@ -261,25 +261,24 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
         <input id="km" type="range" min="0" max="200000" value="32000" step="1000">
         <div class="range-val" id="kmVal">32,000 km</div>
       </div>
-      <input id="kmNum" type="number" min="0" max="400000" value="32000" step="500" style="margin-top:8px">
+      <input id="kmNum" type="number" inputmode="numeric" min="0" max="400000" value="32000" step="500" style="margin-top:8px">
       <div class="hint">Lower km = higher price. Average in India is ~10,000–12,000 km per year.</div>
     </div>
 
     <div class="grid2">
       <div class="field">
         <label>Fuel type <span>*</span></label>
-        <div class="fuel-grid" id="fuelGrid">
+        <div class="fuel-grid" id="fuelGrid" role="group" aria-label="Fuel type">
           <button type="button" data-val="petrol">Petrol</button>
           <button type="button" data-val="diesel" class="active">Diesel</button>
           <button type="button" data-val="cng">CNG</button>
           <button type="button" data-val="hybrid">Hybrid</button>
           <button type="button" data-val="electric">Electric</button>
-          <button type="button" data-val="petrol" disabled style="opacity:.45">—</button>
         </div>
       </div>
       <div class="field">
         <label>Transmission <span>*</span></label>
-        <div class="fuel-grid" id="transGrid" style="grid-template-columns:1fr 1fr">
+        <div class="fuel-grid" id="transGrid" role="group" aria-label="Transmission" style="grid-template-columns:1fr 1fr">
           <button type="button" data-val="manual">Manual</button>
           <button type="button" data-val="automatic" class="active">Automatic</button>
         </div>
@@ -290,12 +289,11 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
     <div class="grid2">
       <div class="field">
         <label>Previous owners</label>
-        <div class="segmented" id="ownerGrid">
+        <div class="segmented" id="ownerGrid" role="group" aria-label="Previous owners">
           <button type="button" data-val="1" class="active">1st</button>
           <button type="button" data-val="2">2nd</button>
           <button type="button" data-val="3">3rd</button>
           <button type="button" data-val="4">4th+</button>
-          <button type="button" data-val="1" style="display:none"></button>
         </div>
       </div>
       <div class="field">
@@ -346,7 +344,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
         <div id="chartLabels" style="font-size:12px;color:var(--muted)">Sell in 2 years: ~₹8.1 L if km stays average.</div>
       </div>
 
-      <div class="insight" id="insight"><b>💡 Jarvis insight</b><span id="insightText">Creta diesels hold value very well in Hyderabad & Delhi. A full service record can push you to the top of the range.</span></div>
+      <div class="insight" id="insight"><b>💡 Quick insight</b><span id="insightText">Creta diesels hold value very well in Hyderabad & Delhi. A full service record can push you to the top of the range.</span></div>
 
       <div class="result-actions">
         <button class="btn btn-dark" id="copyBtn">Copy estimate</button>
@@ -388,7 +386,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
 </section>
 
 <footer class="footer"><span>© 2026 KALYAN™ — All rights reserved. KALYAN™ Car Price Predictor, built for Kalyan (Mr. Stark). Estimates for guidance only — check 2–3 live listings for your exact variant before selling.</span><span>KALYAN™ • Secured • Smooth • Optimised</span></footer>
-<div class="toast" id="toast">Copied!</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
 
 <script>
 var BRANDS={
@@ -411,6 +409,8 @@ var BRANDS={
 var BODY={hatchback:{mult:0.92,label:"Hatchback"},sedan:{mult:1.02,label:"Sedan"},suv:{mult:1.32,label:"SUV"},muv:{mult:1.28,label:"MUV"},luxury:{mult:1.55,label:"Luxury"}};
 var FUEL_NEW={petrol:1,diesel:1.08,cng:0.96,hybrid:1.14,electric:1.22};
 var FUEL_RESALE={petrol:1,diesel:1.04,cng:0.94,hybrid:1.05,electric:0.96};
+var CURRENT_YEAR=new Date().getFullYear();
+var MIN_YEAR=2010, MAX_KM=400000;
 var state={fuel:"diesel",trans:"automatic",owners:1};
 var history=[];
 
@@ -426,37 +426,45 @@ function fmtShort(n){
   if(n>=100000) return "₹"+(n/100000).toFixed(1)+" L";
   return fmtINR(n);
 }
+function setActive(id,val){
+  document.querySelectorAll("#"+id+" button").forEach(function(b){
+    var on=b.dataset.val===String(val);
+    b.classList.toggle("active",on); b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
 function setupGrid(id,key){
   var el=$(id);
   el.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b||b.disabled) return;
-    var btns=el.querySelectorAll("button"); for(var i=0;i<btns.length;i++) btns[i].classList.remove("active");
-    b.classList.add("active");
+    setActive(id,b.dataset.val);
     if(key==="owners") state.owners=parseInt(b.dataset.val,10); else state[key]=b.dataset.val;
     calculate(false);
   });
 }
 setupGrid("fuelGrid","fuel"); setupGrid("transGrid","trans"); setupGrid("ownerGrid","owners");
 
-function syncYear(v){ $("year").value=v; $("yearNum").value=v; var age=2026-parseInt(v,10); $("yearVal").textContent=v+" • "+(age===0?"Brand new":age+(age===1?" yr old":" yrs old")); }
-function syncKm(v){ $("km").value=v; $("kmNum").value=v; $("kmVal").textContent=Number(v).toLocaleString("en-IN")+" km"; }
+function syncYear(v){ v=Math.max(MIN_YEAR,Math.min(CURRENT_YEAR,Math.round(Number(v))||2021)); $("year").max=CURRENT_YEAR; $("yearNum").max=CURRENT_YEAR; $("year").value=v; $("yearNum").value=v; var age=CURRENT_YEAR-v; $("yearVal").textContent=v+" • "+(age===0?"Brand new":age+(age===1?" yr old":" yrs old")); }
+function syncKm(v){ v=Math.max(0,Math.min(MAX_KM,Math.round(Number(v))||0)); $("km").value=Math.min(v,200000); $("kmNum").value=v; $("kmVal").textContent=v.toLocaleString("en-IN")+" km"; }
 
 $("year").addEventListener("input",function(){syncYear(this.value);scheduleCalc()});
-$("yearNum").addEventListener("input",function(){var v=Math.max(2010,Math.min(2026,parseInt(this.value||2021,10)||2021));syncYear(v);scheduleCalc()});
+$("yearNum").addEventListener("input",function(){var v=Number(this.value); if(this.value.trim().length===4&&v>=MIN_YEAR&&v<=CURRENT_YEAR){syncYear(v);scheduleCalc()}});
+$("yearNum").addEventListener("blur",function(){var v=Number(this.value); if(!(this.value.trim().length===4&&v>=MIN_YEAR&&v<=CURRENT_YEAR)) v=Number($("year").value)||2021; syncYear(v);scheduleCalc()});
 $("km").addEventListener("input",function(){syncKm(this.value);scheduleCalc()});
-$("kmNum").addEventListener("input",function(){var v=Math.max(0,parseInt(this.value||0,10)||0);syncKm(Math.min(v,200000)); if(v>200000) $("kmNum").value=v; scheduleCalc()});
+$("kmNum").addEventListener("input",function(){if(this.value.trim()==="")return; var v=Number(this.value); if(!isFinite(v))return; v=Math.max(0,Math.min(MAX_KM,Math.round(v))); $("km").value=Math.min(v,200000); $("kmVal").textContent=v.toLocaleString("en-IN")+" km"; scheduleCalc()});
+$("kmNum").addEventListener("blur",function(){var v=Number(this.value); syncKm(isFinite(v)?v:0); scheduleCalc()});
 ["brand","model","bodyType","condition"].forEach(function(id){$(id).addEventListener("input",function(){calculate(false)}); $(id).addEventListener("change",function(){calculate(false)});});
 
 function calculate(save){
   var brandKey=$("brand").value; var brand=BRANDS[brandKey]||BRANDS.hyundai;
   var model=(($("model").value||"Car").trim().slice(0,40)||"Car");
-  var body=BODY[$("bodyType").value];
-  var year=parseInt($("yearNum").value||2021,10);
-  var km=parseInt($("kmNum").value||0,10);
-  var age=Math.max(0,2026-year);
+  var body=BODY[$("bodyType").value]||BODY.suv;
+  var yearRaw=$("yearNum").value.trim(); var yearNum=Number(yearRaw);
+  var year=(yearRaw.length===4&&yearNum>=MIN_YEAR&&yearNum<=CURRENT_YEAR)?yearNum:(Number($("year").value)||2021);
+  var kmNum=Number($("kmNum").value); var km=isFinite(kmNum)?Math.max(0,Math.min(MAX_KM,Math.round(kmNum))):0;
+  var age=Math.max(0,CURRENT_YEAR-year);
   var condition=$("condition").value;
-  var condMult={excellent:1.08,good:1,average:0.88,poor:0.72}[condition];
-  var ownerMult={1:1,2:0.88,3:0.78,4:0.68}[state.owners];
+  var condMult={excellent:1.08,good:1,average:0.88,poor:0.72}[condition]||1;
+  var ownerMult={1:1,2:0.88,3:0.78,4:0.68}[state.owners]||1;
   var transMult=state.trans==="automatic"?1.07:1;
   var newPrice=brand.base*body.mult*(FUEL_NEW[state.fuel]||1)*(state.trans==="automatic"?1.09:1);
   var retain;
@@ -464,6 +472,7 @@ function calculate(save){
   var kmFactor=1-Math.min(0.32,(km/200000)*0.32);
   var demandMult=0.92+(brand.demand/100)*0.16; // 0.92 - 1.08
   var price=newPrice*retain*kmFactor*ownerMult*condMult*transMult*(FUEL_RESALE[state.fuel]||1)*demandMult;
+  price=Math.min(price,newPrice*0.98); // a used car should not price above its estimated new price
   price=Math.max(30000,price);
   var spread=age>8?0.11:0.08;
   var low=price*(1-spread), high=price*(1+spread);
@@ -505,7 +514,7 @@ function calculate(save){
   else insight=brand.name+" "+model+" has "+(dScore>75?"strong":"steady")+" demand right now. Clean photos + service history can push you to "+fmtShort(high)+".";
   $("insightText").textContent=insight;
 
-  var result={brand:brand.name,model:model,year:year,km:km,price:price,fuel:state.fuel,trans:state.trans};
+  var result={brand:brand.name,brandKey:brandKey,model:model,body:$("bodyType").value,condition:condition,owners:state.owners,year:year,km:km,price:price,fuel:state.fuel,trans:state.trans};
   if(save){
     history.unshift(result); if(history.length>5) history.pop(); renderHistory();
     showToast("Saved to recent checks ✓");
@@ -522,7 +531,12 @@ function renderHistory(){
     var s=document.createElement("span"); s.textContent=h.year+" "+h.brand+" "+h.model+" • "+h.km.toLocaleString("en-IN")+" km";
     var pr=document.createElement("b"); pr.textContent=fmtShort(h.price);
     b.appendChild(s); b.appendChild(pr);
-    b.addEventListener("click",function(){showToast(h.year+" "+h.brand+" "+h.model+" — "+fmtLakh(h.price));});
+    b.addEventListener("click",function(){
+      $("brand").value=h.brandKey; $("model").value=h.model; $("bodyType").value=h.body; $("condition").value=h.condition;
+      syncYear(h.year); syncKm(h.km); state={fuel:h.fuel,trans:h.trans,owners:h.owners};
+      setActive("fuelGrid",h.fuel); setActive("transGrid",h.trans); setActive("ownerGrid",h.owners);
+      calculate(false); showToast("Restored "+h.year+" "+h.brand+" "+h.model);
+    });
     el.appendChild(b);
   });
 }
@@ -534,9 +548,7 @@ $("resetBtn").addEventListener("click",function(){
   $("brand").value="hyundai"; $("model").value="Creta"; $("bodyType").value="suv"; $("condition").value="good";
   syncYear(2021); syncKm(32000);
   state={fuel:"diesel",trans:"automatic",owners:1};
-  document.querySelectorAll("#fuelGrid button").forEach(function(b){b.classList.toggle("active",b.dataset.val==="diesel")});
-  document.querySelectorAll("#transGrid button").forEach(function(b){b.classList.toggle("active",b.dataset.val==="automatic")});
-  document.querySelectorAll("#ownerGrid button").forEach(function(b){b.classList.toggle("active",b.dataset.val==="1")});
+  setActive("fuelGrid","diesel"); setActive("transGrid","automatic"); setActive("ownerGrid",1);
   calculate(false); showToast("Reset to Creta 2021 example");
 });
 var _rafPending=false;
@@ -560,13 +572,12 @@ document.querySelectorAll("[data-preset]").forEach(function(btn){
     var p=PRESETS[btn.dataset.preset]; if(!p) return;
     $("brand").value=p.brand; $("model").value=p.model; $("bodyType").value=p.body; $("condition").value=p.condition;
     syncYear(p.year); syncKm(p.km); state={fuel:p.fuel,trans:p.trans,owners:p.owners};
-    document.querySelectorAll("#fuelGrid button").forEach(function(b){b.classList.toggle("active",b.dataset.val===p.fuel)});
-    document.querySelectorAll("#transGrid button").forEach(function(b){b.classList.toggle("active",b.dataset.val===p.trans)});
-    document.querySelectorAll("#ownerGrid button").forEach(function(b){b.classList.toggle("active",b.dataset.val===String(p.owners))});
+    setActive("fuelGrid",p.fuel); setActive("transGrid",p.trans); setActive("ownerGrid",p.owners);
     calculate(true);
   });
 });
 
+setActive("fuelGrid",state.fuel); setActive("transGrid",state.trans); setActive("ownerGrid",state.owners);
 syncYear(2021); syncKm(32000); calculate(false);
 </script>
 </body>
