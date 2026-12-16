@@ -10,7 +10,7 @@
 
 **The working web app is live here:**
 
-**[https://djkalyanprakash-gif.github.io/car-prediction/](https://djkalyanprakash-gif.github.io/car-prediction/)**
+**[https://djkalyanprakash.github.io/car-prediction/](https://djkalyanprakash.github.io/car-prediction/)**
 
 That is the KALYAN™ Car Price Predictor. It is the file `index.html` in this repo, published with GitHub Pages from the `main` branch, `/` (root). It runs in the browser with no server and no login — just enter the car details and press Predict Price.
 
@@ -26,7 +26,7 @@ I am a BTech 3rd-year student in Computer Science Engineering, with a specialisa
 
 I would describe myself honestly as a mid student — not a topper — but I tried very hard on this project. I wanted to learn the full path, not just copy a model: cleaning messy data, making features, comparing models, and then putting the result in an app that someone can actually open and use.
 
-GitHub: [@djkalyanprakash-gif](https://github.com/djkalyanprakash-gif)
+GitHub: [@djkalyanprakash](https://github.com/djkalyanprakash)
 
 ---
 
@@ -153,7 +153,7 @@ car-prediction/
 
 No installation needed.
 
-1. Open <https://djkalyanprakash-gif.github.io/car-prediction/>
+1. Open <https://djkalyanprakash.github.io/car-prediction/>
 2. Or, locally, open `index.html` in this repo in a browser.
 
 Try the examples on the page first — for example a 2021 Hyundai Creta — then change the year, km driven, fuel or transmission and press Predict Price again.
@@ -164,7 +164,7 @@ Try the examples on the page first — for example a 2021 Hyundai Creta — then
 
 ```bash
 # Clone the repo
-git clone https://github.com/djkalyanprakash-gif/car-prediction.git
+git clone https://github.com/djkalyanprakash/car-prediction.git
 cd car-prediction
 
 # Create a virtual environment (recommended)
@@ -291,7 +291,7 @@ MIT License — feel free to use for learning or as a template for your own proj
 ## 👤 Author
 
 **Kalyan** — BTech 3rd year, Computer Science Engineering (Data Science specialisation)  
-GitHub: [@djkalyanprakash-gif](https://github.com/djkalyanprakash-gif)
+GitHub: [@djkalyanprakash](https://github.com/djkalyanprakash)
 
 ---
 
