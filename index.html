@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Used car price estimate for India in INR. Runs in your browser, no login needed.">
-<meta name="author" content="KALYAN">
+<meta name="author" content="Kalyan">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'self'; form-action 'self'">
 <meta property="og:title" content="Car Price Predictor">
@@ -160,11 +160,16 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
   .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.stat{padding:11px}.stat b{font-size:17px}
   .segmented{grid-template-columns:repeat(4,1fr)} .fuel-grid{grid-template-columns:repeat(2,1fr)}
   .metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}
-  .topbar{padding-left:16px;padding-right:16px}.hero,.presets,.layout,.below,.faq,.footer{padding-left:16px;padding-right:16px}
+  .topbar{padding-left:16px;padding-right:16px;flex-wrap:wrap;gap:10px}
+  .badge{font-size:11px;padding:6px 10px}
+  .hero{padding-top:18px}
+  .hero,.presets,.layout,.below,.faq,.footer,.trustbar,.gh-banner{padding-left:16px;padding-right:16px}
+  .form-card{padding:16px}.result-top{padding:20px 16px 16px}.result-body{padding:16px}.history{padding:0 16px 16px}
 }
 </style>
 </head>
 <body>
+<noscript><p style="padding:16px;font-weight:700">Please enable JavaScript, the price calculation runs in your browser.</p></noscript>
 <header class="topbar">
   <div class="logo"><div class="logo-mark" aria-hidden="true">K</div><div>Car Price Predictor<small>Used car price estimate, India</small></div></div>
   <div class="badge">No login, runs in your browser</div>
@@ -248,7 +253,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
       <div class="field">
         <label for="yearNum">Year of purchase <span>*</span></label>
         <div class="range-row">
-          <input id="year" type="range" min="2000" max="2026" value="2021" step="1">
+          <input id="year" type="range" min="2000" max="2026" value="2021" step="1" aria-label="Year of purchase slider">
           <div class="range-val" id="yearVal">2021 • 5 yrs old</div>
         </div>
         <input id="yearNum" type="number" inputmode="numeric" min="2000" max="2026" value="2021" style="margin-top:8px">
@@ -258,7 +263,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
     <div class="field">
       <label for="kmNum">Kilometres driven <span>*</span></label>
       <div class="range-row">
-        <input id="km" type="range" min="0" max="400000" value="32000" step="1000">
+        <input id="km" type="range" min="0" max="400000" value="32000" step="500" aria-label="Kilometres driven slider">
         <div class="range-val" id="kmVal">32,000 km</div>
       </div>
       <input id="kmNum" type="number" inputmode="numeric" min="0" max="400000" value="32000" step="500" style="margin-top:8px">
@@ -443,12 +448,12 @@ var history=[];
 function $(id){return document.getElementById(id)}
 function fmtINR(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
 function fmtLakh(n){
-  if(n>=10000000) return "₹"+(n/10000000).toFixed(2)+" Cr";
+  if(n>=9950000) return "₹"+(n/10000000).toFixed(2)+" Cr";
   if(n>=100000) return "₹"+(n/100000).toFixed(2)+" Lakh";
   return fmtINR(n);
 }
 function fmtShort(n){
-  if(n>=10000000) return "₹"+(n/10000000).toFixed(1)+" Cr";
+  if(n>=9950000) return "₹"+(n/10000000).toFixed(1)+" Cr";
   if(n>=100000) return "₹"+(n/100000).toFixed(1)+" L";
   return fmtINR(n);
 }
@@ -485,7 +490,7 @@ function calculate(save){
   var model=(($("model").value||"Car").trim().slice(0,40)||"Car");
   var body=BODY[$("bodyType").value]||BODY.suv;
   var yearRaw=$("yearNum").value.trim(); var yearNum=Number(yearRaw);
-  var year=(yearRaw.length===4&&isFinite(yearNum))?Math.max(MIN_YEAR,Math.min(CURRENT_YEAR,yearNum)):(Number($("year").value)||2021);
+  var year=(yearRaw.length===4&&yearNum>=MIN_YEAR&&yearNum<=CURRENT_YEAR)?yearNum:(Number($("year").value)||2021);
   var kmRaw=$("kmNum").value.trim(); var kmNum=Number(kmRaw);
   var km=(kmRaw!==""&&isFinite(kmNum))?Math.max(0,Math.min(MAX_KM,Math.round(kmNum))):Math.max(0,Math.min(MAX_KM,Math.round(Number($("km").value))||0));
   var age=Math.max(0,CURRENT_YEAR-year);
@@ -509,7 +514,7 @@ function calculate(save){
   // No extra transmission multiplier here: automatic is already in newPrice.
   var price=newPrice*retain*kmFactor*ownerMult*condMult*(FUEL_RESALE[state.fuel]||1)*demandMult;
   price=Math.min(price,newPrice*0.98); // a used car should not price above its estimated new price
-  price=Math.max(30000,price);
+  price=Math.max(30000,Math.round(price/1000)*1000);
   var spread=0.08+Math.min(age,15)*0.002; // widens smoothly with age, no jump
   var low=Math.max(25000,price*(1-spread)), high=Math.min(newPrice*0.99,price*(1+spread));
   if(high<price) high=price;
@@ -517,7 +522,7 @@ function calculate(save){
   var ageImpact=Math.round((1-retain)*100);
   var kmImpact=Math.round((kmFactor-1)*100); // + = low-km bonus, - = high-km penalty
   // demand score adjusted by age/km
-  var dScore=Math.max(28,Math.min(96,Math.round(brand.demand - age*1.2 - (km>100000?10:km>60000?5:0) + (state.trans==="automatic"?4:0))));
+  var dScore=Math.max(28,Math.min(96,Math.round(brand.demand - age*1.2 - (km>100000?10:km>60000?5:0) + (effTrans==="automatic"?4:0))));
 
   $("carName").textContent=year+" "+brand.name+" "+model+" • "+state.fuel.charAt(0).toUpperCase()+state.fuel.slice(1)+" • "+(effTrans==="automatic"?"Automatic":"Manual")+" • "+body.label;
   $("price").textContent=fmtINR(price);
@@ -553,8 +558,13 @@ function calculate(save){
 
   var result={brand:brand.name,brandKey:brandKey,model:model,body:$("bodyType").value,condition:condition,owners:state.owners,year:year,km:km,price:price,fuel:state.fuel,trans:state.trans};
   if(save){
-    history.unshift(result); if(history.length>5) history.pop(); renderHistory();
-    showToast("Saved to recent checks ✓");
+    var last=history[0];
+    if(last&&last.brandKey===result.brandKey&&last.model===result.model&&last.year===result.year&&last.km===result.km&&last.fuel===result.fuel&&last.trans===result.trans&&last.owners===result.owners&&last.body===result.body&&last.condition===result.condition){
+      showToast("Already in recent checks");
+    } else {
+      history.unshift(result); if(history.length>5) history.pop(); renderHistory();
+      showToast("Saved to recent checks ✓");
+    }
     if(window.innerWidth<900) document.querySelector(".result-card").scrollIntoView({behavior:"smooth",block:"start"});
   }
   return result;
@@ -577,9 +587,11 @@ function renderHistory(){
     el.appendChild(b);
   });
 }
-function showToast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+var _toastTimer=null;
+function showToast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){t.classList.remove("show")},2200)}
 
 $("predictBtn").addEventListener("click",function(){calculate(true)});
+["model","yearNum","kmNum"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur();calculate(true);}})});
 $("resetBtn").addEventListener("click",function(){
   $("brand").value="hyundai"; $("model").value="Creta"; $("bodyType").value="suv"; $("condition").value="good";
   syncYear(2021); syncKm(32000);
