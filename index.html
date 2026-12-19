@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="KALYAN™ Car Price Predictor — secured, fast and optimised used car valuation for India in INR. No server, no login, runs 100% in your browser.">
+<meta name="description" content="Used car price estimate for India in INR. Runs in your browser, no login needed.">
 <meta name="author" content="KALYAN">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'self'; form-action 'self'">
-<meta property="og:title" content="KALYAN™ Car Price Predictor">
-<meta property="og:description" content="Estimated used car value in India — secured, smooth & optimised. By KALYAN™.">
+<meta property="og:title" content="Car Price Predictor">
+<meta property="og:description" content="Rough estimate of what a used car is worth in India. Made by Kalyan.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="data:,">
-<title>KALYAN™ Car Price Predictor — Used Car Value in India</title>
+<title>Car Price Predictor - Used Car Value in India</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -166,15 +166,15 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
 </head>
 <body>
 <header class="topbar">
-  <div class="logo"><div class="logo-mark" aria-hidden="true">K</div><div>KALYAN<span class="tm">™</span> Car Price Predictor<small>By KALYAN™ • For Mr. Stark • India</small></div></div>
-  <div class="badge">🔒 Secured • No login • No tracking</div>
+  <div class="logo"><div class="logo-mark" aria-hidden="true">K</div><div>Car Price Predictor<small>Used car price estimate, India</small></div></div>
+  <div class="badge">No login, runs in your browser</div>
 </header>
 
 <section class="hero">
   <div>
-    <div class="kicker">KALYAN™ • Used car valuation • INR</div>
+    <div class="kicker">Used car price estimate, INR</div>
     <h1>What is your car <em>really worth</em> today?</h1>
-    <p class="lead">The secured, smooth &amp; optimised KALYAN™ edition — no Streamlit errors, no server, no install. Enter the details from your <strong>car-prediction</strong> project and get a calibrated resale price in seconds, 100% in your browser.</p>
+    <p class="lead">Enter your car details and get a rough resale price. Everything runs in your browser, there is no server and no login.</p>
   </div>
   <div class="hero-stats">
     <div class="stat"><b>15</b><span>Brands covered</span></div>
@@ -183,11 +183,11 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
   </div>
 </section>
 
-<div class="trustbar" aria-label="Security, performance and accuracy">
-  <div class="trust"><b>🔒 Secured</b><span>Nothing leaves your device. No account, no uploads, CSP-protected page, inputs sanitised.</span></div>
-  <div class="trust"><b>⚡ Smooth &amp; Optimised</b><span>Single lightweight page, no framework, no server wait — updates live as you type.</span></div>
-  <div class="trust"><b>🎯 Honest Range</b><span>Calibrated for age, km, owners, condition, fuel &amp; brand demand — always shown as a range, not a fake exact price.</span></div>
-  <div class="trust"><b>KALYAN™ Original</b><span>An original KALYAN™ work. Name &amp; design belong to Kalyan — please credit KALYAN™ when sharing.</span></div>
+<div class="trustbar" aria-label="About this estimate">
+  <div class="trust"><b>Runs on your device</b><span>Your car details are not uploaded anywhere. No account needed.</span></div>
+  <div class="trust"><b>Quick to use</b><span>One simple page. The estimate updates as you change the inputs.</span></div>
+  <div class="trust"><b>Range, not exact</b><span>Price depends on age, km, owners, condition and brand. So it shows a range, not one exact number.</span></div>
+  <div class="trust"><b>Student project</b><span>Made by Kalyan while learning. Estimates are rough, please check real listings too.</span></div>
 </div>
 
 <div class="presets" aria-label="Try an example">
@@ -203,7 +203,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
   <!-- FORM -->
   <section class="card form-card" aria-labelledby="formTitle">
     <div class="card-head">
-      <div><h2 id="formTitle">Enter car details</h2><p>Same inputs as your Python model — year, km, fuel, transmission & brand.</p></div>
+      <div><h2 id="formTitle">Enter car details</h2><p>Year, km driven, fuel, transmission and brand.</p></div>
     </div>
 
     <div class="grid2">
@@ -230,7 +230,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
       <div class="field">
         <label for="model">Model name</label>
         <input id="model" type="text" value="Creta" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. Swift, Creta, City, Innova">
-        <div class="hint">Free text — used in your result summary.</div>
+        <div class="hint">Free text, used in your result summary.</div>
       </div>
     </div>
 
@@ -299,10 +299,10 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
       <div class="field">
         <label for="condition">Overall condition</label>
         <select id="condition">
-          <option value="excellent">Excellent — like new, full service history</option>
-          <option value="good" selected>Good — minor wear, serviced regularly</option>
-          <option value="average">Average — needs small repairs</option>
-          <option value="poor">Poor — major work needed</option>
+          <option value="excellent">Excellent, like new, full service history</option>
+          <option value="good" selected>Good, minor wear, serviced regularly</option>
+          <option value="average">Average, needs small repairs</option>
+          <option value="poor">Poor, major work needed</option>
         </select>
       </div>
     </div>
@@ -317,7 +317,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
   <!-- RESULT -->
   <aside class="card result-card" aria-labelledby="resultTitle">
     <div class="result-top">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="eyebrow">Predicted selling price</div><div class="watermark">KALYAN™</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="eyebrow">Predicted selling price</div><div class="watermark">Kalyan</div></div>
       <div class="car-name" id="carName">2021 Hyundai Creta • Diesel • Automatic</div>
       <div class="price" id="price">₹12,84,000</div>
       <div class="price-lakh" id="priceLakh">₹12.84 Lakh</div>
@@ -353,30 +353,29 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
     </div>
     <div class="history">
       <h3>Recent checks in this session</h3>
-      <div class="history-list" id="historyList"><div class="empty">No saved checks yet — press Predict Price to add one here.</div></div>
+      <div class="history-list" id="historyList"><div class="empty">No saved checks yet, press Predict Price to add one here.</div></div>
     </div>
   </aside>
 </main>
 
 <section class="below">
-  <article class="card mini"><h3>Why your Streamlit app errored</h3><p>Most car-price Streamlit apps fail for the same 3 reasons — and none of them are your fault:</p><ul><li>Model file (<code>.pkl</code>) not found or wrong path</li><li><code>sklearn</code> / <code>pandas</code> version mismatch on deploy</li><li>Column names in the form don't match the training data</li></ul><p>This version needs no Python, no model file and no server — the logic runs in your browser, so it can't crash that way.</p></article>
-  <article class="card mini" id="factors"><h3>What moves the price most?</h3><ul><li><b>Age:</b> Biggest factor. ~12% drop in year 1, then ~6% a year.</li><li><b>Km driven:</b> Judged against the age — low km for its age adds value, high km pulls it down.</li><li><b>Owners:</b> 2nd owner ≈ −12%, 3rd ≈ −22%.</li><li><b>Fuel & gearbox:</b> Diesel SUVs & automatics are in demand right now.</li><li><b>Brand:</b> Toyota, Maruti & Hyundai retain the most in India.</li></ul></article>
-  <article class="card mini"><h3>Get ₹20k–₹60k more</h3><ul><li>Get a full service done & keep the bill</li><li>Fix small dents, polish & deep-clean the interior</li><li>List with 8+ clear photos in daylight</li><li>Keep both keys, manual & insurance papers ready</li><li>Price ₹15k above your target — buyers will negotiate</li></ul></article>
+  <article class="card mini"><h3>Why the Streamlit version kept erroring</h3><p>When I first deployed this, it kept crashing for these reasons:</p><ul><li>Model file (<code>.pkl</code>) not found or wrong path</li><li><code>sklearn</code> / <code>pandas</code> version mismatch on deploy</li><li>Column names in the form don't match the training data</li></ul><p>That is why I made this browser version. No Python, no model file, so it does not crash that way.</p></article>
+  <article class="card mini" id="factors"><h3>What moves the price most?</h3><ul><li><b>Age:</b> Biggest factor. ~12% drop in year 1, then ~6% a year.</li><li><b>Km driven:</b> Judged against the age, low km for its age adds value, high km pulls it down.</li><li><b>Owners:</b> 2nd owner ≈ −12%, 3rd ≈ −22%.</li><li><b>Fuel & gearbox:</b> Diesel SUVs & automatics are in demand right now.</li><li><b>Brand:</b> Toyota, Maruti & Hyundai retain the most in India.</li></ul></article>
+  <article class="card mini"><h3>Get ₹20k–₹60k more</h3><ul><li>Get a full service done & keep the bill</li><li>Fix small dents, polish & deep-clean the interior</li><li>List with 8+ clear photos in daylight</li><li>Keep both keys, manual & insurance papers ready</li><li>Price ₹15k above your target, buyers will negotiate</li></ul></article>
 </section>
 
 <section class="faq"><div class="card faq-inner"><h2>Quick questions</h2><p style="color:var(--muted);margin:0 0 6px">Honest answers about this estimate.</p>
-<details open><summary>Is this the exact price I'll get?</summary><p>No — it's a market estimate based on depreciation, km, owners and demand patterns for India, similar to what your Python model learned. A dealer will offer 8–15% less than a private buyer. Use the range, not just the single number, when you negotiate.</p></details>
-<details><summary>How is this different from my GitHub project?</summary><p>Your repo <b>car-prediction</b> trains a model in Python. This page rebuilds the same idea — year, km driven, fuel, transmission, brand → price in INR — as a web app anyone can open without installing Python or Streamlit.</p></details>
-<details><summary>Can I add my exact model / variant?</summary><p>Yes — type any model name in the Model field. Pick the closest body type and brand; the estimate adjusts from there. Luxury variants, sunroof or top-end trims usually sit at the top of the range shown.</p></details>
-<details><summary>Is it secure? Where does my data go?</summary><p>Nowhere. This KALYAN™ page has no server, no login, no analytics and no network calls for your car details — everything calculates in your browser and recent checks live only in this tab's memory. The page also ships with a Content Security Policy and sanitised inputs.</p></details>
-<details><summary>What does KALYAN™ mean here?</summary><p>KALYAN™ is the creator mark for this app by Kalyan. It appears in the header, result card and footer so copies are easy to recognise. Please keep the credit when you share or fork it on GitHub.</p></details>
+<details open><summary>Is this the exact price I'll get?</summary><p>No, it's a market estimate based on depreciation, km, owners and demand patterns for India, similar to what the Python model in this repo learned. A dealer will offer 8–15% less than a private buyer. Use the range, not just the single number, when you negotiate.</p></details>
+<details><summary>How is this different from the GitHub project?</summary><p>The repo trains a model in Python. This page is the same idea in the browser, so anyone can open it without installing Python or Streamlit.</p></details>
+<details><summary>Can I add my exact model / variant?</summary><p>Yes, type any model name in the Model field. Pick the closest body type and brand; the estimate adjusts from there. Luxury variants, sunroof or top-end trims usually sit at the top of the range shown.</p></details>
+<details><summary>Where does my data go?</summary><p>Nowhere. There is no server and no login. The calculation happens in your browser and recent checks stay in this tab only.</p></details>
 </div></section>
 
 <section class="gh-banner" aria-label="GitHub Pages">
   <div class="gh-inner">
     <div>
-      <h3>🌐 Live for everyone on GitHub Pages — by KALYAN™</h3>
-      <p>Public address: <code>djkalyanprakash.github.io/car-prediction/</code><br>Push this single <code>index.html</code> to the <code>car-prediction</code> repo, then in GitHub go to <b>Settings → Pages → Deploy from branch (main / root)</b>. No build step, no server, no secrets needed — anyone can use it free.</p>
+      <h3>Live on GitHub Pages</h3>
+      <p>This page is hosted free on GitHub Pages from the <code>car-prediction</code> repo. The code is open, you can check it on GitHub.</p>
     </div>
     <div class="gh-actions">
       <a href="https://djkalyanprakash.github.io/car-prediction/" target="_blank" rel="noopener noreferrer">Open Live Site →</a>
@@ -385,7 +384,7 @@ details p{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px}
   </div>
 </section>
 
-<footer class="footer"><span>© 2026 KALYAN™ — All rights reserved. KALYAN™ Car Price Predictor, built for Kalyan (Mr. Stark). Estimates for guidance only — check 2–3 live listings for your exact variant before selling.</span><span>KALYAN™ • Secured • Smooth • Optimised</span></footer>
+<footer class="footer"><span>© 2026 Kalyan. Estimates are rough only, check 2-3 real listings for your exact variant before selling.</span><span>Made by Kalyan</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
 
 <script>
@@ -503,7 +502,7 @@ function calculate(save){
   if(LUXURY_BRANDS[brandKey]) retain*=Math.pow(0.97,age); // luxury cars depreciate faster
   if(state.fuel==="electric") retain*=Math.pow(0.96,Math.min(age,5)); // EVs drop faster early
   // Km judged against what is normal for the age (~11k km/yr): low km for age
-  // is a bonus, high km a penalty — age alone should not double-count km.
+  // is a bonus, high km a penalty, age alone should not double-count km.
   var expectedKm=Math.max(12000,age*11000);
   var kmFactor=Math.max(0.62,Math.min(1.06,1-(km-expectedKm)/450000));
   var demandMult=0.82+(brand.demand/100)*0.24;
@@ -544,10 +543,10 @@ function calculate(save){
   $("chartLabels").textContent="Sell in 2 years: ~"+fmtLakh(proj[2])+" if km stays average • in 4 years: ~"+fmtLakh(proj[4])+".";
 
   var insight="";
-  if(brandKey==="toyota") insight="Toyotas hold value like gold in India — especially Innova & Fortuner. Don't accept the first dealer offer.";
+  if(brandKey==="toyota") insight="Toyotas hold value like gold in India, especially Innova & Fortuner. Don't accept the first dealer offer.";
   else if(state.fuel==="electric") insight="EV resale is improving fast, but battery health report matters most. Get one from the service centre before listing.";
   else if(km>100000) insight="High km is hurting this price the most. A full service record and new tyres can recover a surprising amount.";
-  else if(age<=3) insight="This is the sweet spot to sell — demand is strong and depreciation hasn't hit hard yet. List privately for the top of the range.";
+  else if(age<=3) insight="This is the sweet spot to sell, demand is strong and depreciation hasn't hit hard yet. List privately for the top of the range.";
   else if(state.owners>=3) insight="Multiple owners pull the price down. Be upfront, keep all RC & insurance papers clean, and price realistically.";
   else insight=brand.name+" "+model+" has "+(dScore>75?"strong":"steady")+" demand right now. Clean photos + service history can push you to "+fmtShort(high)+".";
   $("insightText").textContent=insight;
@@ -563,7 +562,7 @@ function calculate(save){
 function renderHistory(){
   var el=$("historyList");
   el.textContent="";
-  if(!history.length){var d=document.createElement("div");d.className="empty";d.textContent="No saved checks yet — press Predict Price to add one here.";el.appendChild(d);return;}
+  if(!history.length){var d=document.createElement("div");d.className="empty";d.textContent="No saved checks yet, press Predict Price to add one here.";el.appendChild(d);return;}
   history.forEach(function(h){
     var b=document.createElement("button"); b.className="history-item";
     var s=document.createElement("span"); s.textContent=h.year+" "+h.brand+" "+h.model+" • "+h.km.toLocaleString("en-IN")+" km";
@@ -592,7 +591,7 @@ var _rafPending=false;
 function scheduleCalc(){ if(_rafPending) return; _rafPending=true; requestAnimationFrame(function(){_rafPending=false; calculate(false);}); }
 
 $("copyBtn").addEventListener("click",function(){
-  var txt=$("carName").textContent+" — Predicted price: "+$("price").textContent+" ("+$("priceLakh").textContent+") Range: "+$("priceRange").textContent+" • via KALYAN™ Car Price Predictor";
+  var txt=$("carName").textContent+", Predicted price: "+$("price").textContent+" ("+$("priceLakh").textContent+") Range: "+$("priceRange").textContent+" • via Car Price Predictor";
   if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){showToast("Estimate copied ✓")}).catch(function(){showToast(txt)});} else {showToast("Estimate: "+$("price").textContent);}
 });
 $("shareTextBtn").addEventListener("click",function(){document.getElementById("factors").scrollIntoView({behavior:"smooth",block:"center"})});

@@ -175,13 +175,13 @@ def demo_estimate_price(year, km_driven, fuel, seller_type, transmission,
 def main():
     # Header
     st.markdown('<div class="main-header">🚗 Car Price Predictor</div>', unsafe_allow_html=True)
-    st.markdown('<div class="sub-header">Estimate used car prices instantly — powered by CatBoost ML model</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sub-header">Estimate used car prices instantly, powered by CatBoost ML model</div>', unsafe_allow_html=True)
 
-    # Load model — if it is missing, do NOT stop the app.
+    # Load model, if it is missing, do NOT stop the app.
     # Show the problem clearly, then continue in demo mode so the
     # user can still enter car details and get a transparent estimate.
     # The trained model file (models/best_model.joblib) is gitignored,
-    # so it is not in a fresh clone — that is why this fallback exists.
+    # so it is not in a fresh clone, that is why this fallback exists.
     model, fe, error = load_model_and_encoder()
     demo_mode = error is not None
 
@@ -190,7 +190,7 @@ def main():
         st.info(
             "💡 Demo mode: no trained model was found, so this estimate "
             "comes from a simple transparent rule in `demo_estimate_price()` "
-            "in app.py — not from the trained CatBoost model. "
+            "in app.py, not from the trained CatBoost model. "
             "To use the trained model, run `python train.py` in the project "
             "root (you will need data/raw/car_prices.csv first) and restart the app."
         )
@@ -351,7 +351,7 @@ def main():
 
                 # Disclaimer
                 if demo_mode:
-                    st.caption("⚠️ Demo estimate only — from a simple transparent rule, not the trained ML model. Actual prices vary by condition, location, negotiation, and market factors.")
+                    st.caption("⚠️ Demo estimate only, from a simple transparent rule, not the trained ML model. Actual prices vary by condition, location, negotiation, and market factors.")
                 else:
                     st.caption("⚠️ This is an ML estimate based on historical data. Actual prices vary by condition, location, negotiation, and market factors.")
 
@@ -363,7 +363,7 @@ def main():
     st.markdown("""
     <div style="text-align: center; color: #9ca3af; font-size: 0.85rem;">
         Built with Streamlit · CatBoost · Optuna · CarDekho Dataset<br>
-        <a href="https://github.com/djkalyanprakash-gif/car-prediction" target="_blank" style="color: #3b82f6;">View Source Code</a>
+        <a href="https://github.com/djkalyanprakash/car-prediction" target="_blank" style="color: #3b82f6;">View Source Code</a>
     </div>
     """, unsafe_allow_html=True)
 
